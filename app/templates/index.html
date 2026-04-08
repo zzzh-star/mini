@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST 手写数字识别</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- 引入字体图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-pen-nib"></i> 智能手写数字识别</h1>
+            <p>基于卷积神经网络 (CNN) 构建</p>
+        </header>
+
+        <main class="app-layout">
+            <div class="card draw-section">
+                <h2>手写输入窗口</h2>
+                <div class="canvas-container">
+                    <canvas id="paint-canvas" width="280" height="280"></canvas>
+                </div>
+                <div class="controls">
+                    <button id="clear-btn" class="btn btn-secondary"><i class="fa-solid fa-trash-can"></i> 清空画布</button>
+                    <button id="predict-btn" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> 识别数字</button>
+                </div>
+            </div>
+
+            <div class="card result-section">
+                <h2>识别结果窗口</h2>
+                <div class="result-display">
+                    <div id="result-text" class="result-placeholder">等待输入...</div>
+                </div>
+                <div class="model-info">
+                    <h3>模型状态</h3>
+                    <p id="status-text" class="status-ready"><i class="fa-solid fa-circle-check"></i> 连接就绪</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by PyTorch & Flask</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
