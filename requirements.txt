@@ -1,0 +1,6 @@
+torch
+torchvision
+flask
+pillow
+numpy
+flask-cors
