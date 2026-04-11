@@ -5,6 +5,7 @@ from PIL import Image, ImageOps
 import io
 import torch
 import torchvision.transforms as transforms
+import numpy as np
 from model.cnn_model import Net
 import os
 
@@ -53,17 +54,60 @@ def predict():
             image_bytes = base64.b64decode(image_data)
             image = Image.open(io.BytesIO(image_bytes))
 
-            # The canvas is white-on-black, or black-on-white depending on setup.
-            # We assume users draw black on white canvas.
             # Convert to grayscale
             image = image.convert('L')
 
-            # Invert colors: MNIST is white digit on black background
-            # If user drew black on white, invert it.
-            image = ImageOps.invert(image)
+            # --- Preprocessing for Real-World Images ---
+            # 1. Convert to numpy array
+            img_np = np.array(image)
 
-            # Apply transformations
-            tensor = transform(image).unsqueeze(0).to(device)
+            # 2. Thresholding: determine if the background is light or dark.
+            # Assuming user writes black/dark on white paper.
+            # Use Otsu's thresholding concept or a simple adaptive mean.
+            # Since we don't have OpenCV, we'll do a basic global threshold.
+            threshold_value = np.mean(img_np) - 20 # slightly below mean to catch dark strokes
+
+            # Create a binary mask where dark pixels (strokes) are 255 (white in MNIST format),
+            # and light pixels (paper) are 0 (black in MNIST format).
+            binary_mask = np.where(img_np < threshold_value, 255, 0).astype(np.uint8)
+
+            # 3. Find bounding box of the digit
+            coords = np.column_stack(np.where(binary_mask > 0))
+            if coords.size > 0:
+                y_min, x_min = coords.min(axis=0)
+                y_max, x_max = coords.max(axis=0)
+
+                # Add proportional padding (e.g., 20% of max dimension)
+                box_h = y_max - y_min
+                box_w = x_max - x_min
+                pad = max(10, int(max(box_h, box_w) * 0.2))
+
+                y_min = max(0, y_min - pad)
+                y_max = min(binary_mask.shape[0], y_max + pad)
+                x_min = max(0, x_min - pad)
+                x_max = min(binary_mask.shape[1], x_max + pad)
+
+                cropped_mask = binary_mask[y_min:y_max, x_min:x_max]
+
+                # 4. Make it square
+                h, w = cropped_mask.shape
+                size = max(h, w)
+
+                # Center the digit in the square
+                y_offset = (size - h) // 2
+                x_offset = (size - w) // 2
+
+                square_mask = np.zeros((size, size), dtype=np.uint8)
+                square_mask[y_offset:y_offset+h, x_offset:x_offset+w] = cropped_mask
+
+                # Convert back to PIL Image
+                processed_image = Image.fromarray(square_mask)
+            else:
+                # If no digit found (completely blank), just pass a black image
+                processed_image = Image.new('L', (28, 28), color=0)
+
+            # --- Apply standard transformations ---
+            tensor = transform(processed_image).unsqueeze(0).to(device)
 
             # Make prediction
             with torch.no_grad():

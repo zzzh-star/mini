@@ -16,14 +16,46 @@
         </header>
 
         <main class="app-layout">
-            <div class="card draw-section">
-                <h2>手写输入窗口</h2>
-                <div class="canvas-container">
-                    <canvas id="paint-canvas" width="280" height="280"></canvas>
+            <div class="card input-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="draw"><i class="fa-solid fa-pen"></i> 画板</button>
+                    <button class="tab-btn" data-tab="upload"><i class="fa-solid fa-upload"></i> 上传</button>
+                    <button class="tab-btn" data-tab="camera"><i class="fa-solid fa-camera"></i> 摄像头</button>
                 </div>
-                <div class="controls">
-                    <button id="clear-btn" class="btn btn-secondary"><i class="fa-solid fa-trash-can"></i> 清空画布</button>
-                    <button id="predict-btn" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> 识别数字</button>
+
+                <div class="tab-content active" id="tab-draw">
+                    <div class="canvas-container">
+                        <canvas id="paint-canvas" width="280" height="280"></canvas>
+                    </div>
+                    <div class="controls">
+                        <button id="clear-btn" class="btn btn-secondary"><i class="fa-solid fa-trash-can"></i> 清空</button>
+                        <button id="predict-btn" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> 识别</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-upload">
+                    <div class="upload-container">
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <label for="file-input" class="upload-label" id="upload-label-area">
+                            <i class="fa-solid fa-cloud-arrow-up" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+                            <p>点击或拖拽上传白纸上的数字</p>
+                        </label>
+                        <img id="upload-preview" src="" alt="预览" style="display: none;">
+                    </div>
+                    <div class="controls">
+                        <button id="upload-predict-btn" class="btn btn-primary" disabled><i class="fa-solid fa-wand-magic-sparkles"></i> 识别</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-camera">
+                    <div class="camera-container">
+                        <video id="camera-video" width="280" height="280" autoplay playsinline></video>
+                        <canvas id="camera-canvas" width="280" height="280" style="display: none;"></canvas>
+                    </div>
+                    <div class="controls">
+                        <button id="toggle-camera-btn" class="btn btn-secondary"><i class="fa-solid fa-video"></i> 开启摄像头</button>
+                        <button id="camera-predict-btn" class="btn btn-primary" disabled><i class="fa-solid fa-bolt"></i> 实时识别</button>
+                    </div>
                 </div>
             </div>
 
