@@ -17,11 +17,21 @@
 
         <main class="app-layout">
             <div class="card draw-section">
-                <h2>手写输入窗口</h2>
-                <div class="canvas-container">
+                <h2>图像输入窗口</h2>
+                <div class="canvas-container" style="position: relative;">
                     <canvas id="paint-canvas" width="280" height="280"></canvas>
+                    <video id="webcam-video" width="280" height="280" autoplay playsinline style="display: none; position: absolute; top: 0; left: 0; object-fit: cover;"></video>
                 </div>
-                <div class="controls">
+
+                <div class="controls-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-bottom: 15px;">
+                    <button id="upload-btn" class="btn btn-secondary"><i class="fa-solid fa-upload"></i> 上传图片</button>
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+
+                    <button id="camera-btn" class="btn btn-secondary"><i class="fa-solid fa-camera"></i> 开启摄像头</button>
+                    <button id="capture-btn" class="btn btn-primary" style="display: none;"><i class="fa-solid fa-camera-retro"></i> 拍照</button>
+                </div>
+
+                <div class="controls" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%;">
                     <button id="clear-btn" class="btn btn-secondary"><i class="fa-solid fa-trash-can"></i> 清空画布</button>
                     <button id="predict-btn" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> 识别数字</button>
                 </div>
