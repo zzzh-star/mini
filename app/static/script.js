@@ -91,6 +91,31 @@ document.addEventListener('DOMContentLoaded', () => {
         statusText.className = 'status-ready';
     });
 
+    // Handle Image Upload
+    const imageUpload = document.getElementById('image-upload');
+    imageUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            const img = new Image();
+            img.onload = () => {
+                // Clear the canvas and draw the uploaded image
+                initCanvas();
+
+                // Calculate dimensions to fit the image into the canvas while maintaining aspect ratio
+                const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+                const x = (canvas.width / 2) - (img.width / 2) * scale;
+                const y = (canvas.height / 2) - (img.height / 2) * scale;
+
+                ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
     // Predict
     predictBtn.addEventListener('click', async () => {
         // Show loading state
