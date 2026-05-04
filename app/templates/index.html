@@ -17,9 +17,15 @@
 
         <main class="app-layout">
             <div class="card draw-section">
-                <h2>手写输入窗口</h2>
+                <h2>显示图片窗口</h2>
                 <div class="canvas-container">
                     <canvas id="paint-canvas" width="280" height="280"></canvas>
+                </div>
+                <div class="upload-container">
+                    <label for="image-upload" class="btn btn-secondary upload-label">
+                        <i class="fa-solid fa-upload"></i> 上传图片
+                    </label>
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
                 </div>
                 <div class="controls">
                     <button id="clear-btn" class="btn btn-secondary"><i class="fa-solid fa-trash-can"></i> 清空画布</button>
@@ -28,7 +34,7 @@
             </div>
 
             <div class="card result-section">
-                <h2>识别结果窗口</h2>
+                <h2>显示结果窗口</h2>
                 <div class="result-display">
                     <div id="result-text" class="result-placeholder">等待输入...</div>
                 </div>
